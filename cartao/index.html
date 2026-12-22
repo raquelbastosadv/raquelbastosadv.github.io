@@ -68,7 +68,7 @@ const A={
 };
 const b=(id,t,c='')=>`<button type="button" class="b ${c}" id="b-${id}" data-a="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[id]}</svg>${t}</button>`;
 const l=(h,ic,t,c='')=>`<a class="b ${c}" href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg>${t}</a>`;
-$('acoes').innerHTML=[b('contato','Salvar contato','p'),DADOS.site&&l(DADOS.site,'globo','Conheça meu trabalho','larga'),DADOS.whatsapp&&l('https://wa.me/'+DADOS.whatsapp,'zap','WhatsApp'),l('mailto:'+DADOS.email,'email','Enviar e&#8209;mail'),b('copiar','Copiar e&#8209;mail'),DADOS.linkedin&&l(DADOS.linkedin,'link','LinkedIn'),DADOS.instagram&&l(DADOS.instagram,'link','Instagram'),b('enviar','Compartilhar cartão')].filter(Boolean).join('');
+$('acoes').innerHTML=[b('contato','Salvar contato','p'),DADOS.site&&l(DADOS.site,'globo','Conheça meu trabalho','larga'),DADOS.whatsapp&&l('https://wa.me/'+DADOS.whatsapp,'zap','WhatsApp'),DADOS.linkedin&&l(DADOS.linkedin,'link','LinkedIn'),l('mailto:'+DADOS.email,'email','Enviar e&#8209;mail'),b('copiar','Copiar e&#8209;mail'),DADOS.instagram&&l(DADOS.instagram,'link','Instagram'),b('enviar','Compartilhar cartão')].filter(Boolean).join('');
 if($('acoes').querySelectorAll('.b:not(.p):not(.larga)').length%2)$('b-enviar').classList.add('larga');
 $('acoes').addEventListener('click',e=>{const x=e.target.closest('[data-a]');x&&A[x.dataset.a]()});
 const c=$('cartao');let giro=0;
